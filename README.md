@@ -10,4 +10,4 @@ Source: [intro.md](intro.md). PDF: [how-close-can-we-pin-down-the-longest-run-of
 
 ## Cite as
 
-Perreault, M. How close can we pin down the longest run of one sign? Introductory text to The longest sign run of Keiper-Li second differences: a torus problem and its dual, version 1.0.1. https://github.com/mik-tf/keiper-li-run-torus-intro (DOI: [10.5281/zenodo.24577243](https://doi.org/10.5281/zenodo.24577243) (all versions; v1.0 is [10.5281/zenodo.24577244](https://doi.org/10.5281/zenodo.24577244))). See [CITATION.cff](CITATION.cff).
+Perreault, M. How close can we pin down the longest run of one sign? Introductory text to The longest sign run of Keiper-Li second differences: a torus problem and its dual, version 1.0.3. https://github.com/mik-tf/keiper-li-run-torus-intro (DOI: [10.5281/zenodo.24577243](https://doi.org/10.5281/zenodo.24577243) (all versions; v1.0 is [10.5281/zenodo.24577244](https://doi.org/10.5281/zenodo.24577244))). See [CITATION.cff](CITATION.cff).
