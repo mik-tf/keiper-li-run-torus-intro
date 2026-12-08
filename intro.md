@@ -2,7 +2,7 @@
 title: 'How close can we pin down the longest run of one sign? `\\[1.2ex]\large\itshape`{=latex} Introductory text to The longest sign run of Keiper-Li second differences: a torus problem and its dual'
 description: "An introduction, without needing equations, to pinning down the longest run of one sign among the second differences of the Li coefficients: the reader will understand the bracket between 589 and 592, the companion torus problem, and which results depend on unproved hypotheses. Version 1.0.3 corrects three statements of version 1.0.2."
 author: "Michaël Perreault"
-date: "2026-12-05"
+date: "2026-12-08"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -20,18 +20,6 @@ One caution comes first. **Every result of the paper about the actual sequence i
 
 > **Status as of 2 December 2026:** on 20 November 2026 Alpöge announced a proof of the Riemann hypothesis, together with a Lean 4 formalization. The Lean FRO and Mathlib Initiative report that the formal proof was checked by the Lean kernel and by independent third-party checkers. It is not yet refereed: as of 2 December 2026 the proof has not been peer reviewed; a written proof of RH, following Alpöge's construction and claiming to be complete, not refereed, was posted on 27 November [[Liu26]](https://arxiv.org/abs/2611.38136), which the author of the paper has not checked. Subject to Alpöge's proof, the paper's results T1 to T5, T4$'$ and T5$'$ (its own numbering: the results on the torus problem and the upper bounds, described below) hold without assuming RH. T6, the positive density of runs of 589 in $c_n$, still needs the independence hypothesis for the zeros up to height 200000, written $\mathrm{LI}_\theta(2\cdot10^5)$, which the announced result does not supply. The statements that the longest run of $c_n$ is at least 589 and that it equals the torus value also still need the independence hypothesis. This note says neither that RH is open nor that it is proved.
 
-# Correction (v1.0.3) {#correction}
-
-Version 1.0.2 made three statements that were not correct, and this version corrects them.
-
-First, it said that the paper gives no estimate of the density of the runs of 589 other than that it is positive. The paper did give one, an explicit lower bound: the density is at least $10^{-1161089}$. This text now states that bound, and adds that it is tiny, so it shows that such runs keep occurring, not how often.
-
-Second, version 1.0.2 said that the paper proves its result on fixed weights with no hypothesis beyond the model. The model itself assumes the Riemann hypothesis (RH), and the paper withdrew that wording in its version 1.3.2. This text now says that the result assumes only RH, which the model needs. The same sentence called such fixed weights a comb. The comb of the earlier paper is not of that kind, because its positions follow the phase of the first wave, and this text now says so.
-
-Third, the status note of version 1.0.2, dated 27 November 2026, said that no complete human-readable proof had been published, although a written proof that claims to be complete, not refereed, was posted that day. The status note now follows the remark in the paper's version 1.3.2, dated 2 December 2026.
-
-The other changes are updates, not corrections. They follow the later versions of the paper, up to 1.3.2, in which the upper bound was lowered from 593 to 592, so the open range is now 589 to 592, four values where there were five. A few terms are explained at first use, some sentences are plainer, the list of what the Lean check trusts is longer, the certified margin is given more exactly (at least $5.472\cdot10^{-5}$, where version 1.0.2 had about $5.5\cdot10^{-5}$), and December is added to the Use of AI line. The terms used here are explained in the sections below.
-
 # Where the earlier papers stopped
 
 The Riemann zeta function has famous zeros, and RH says that they all lie on one straight line. A list of numbers $\lambda_1, \lambda_2, \lambda_3, \dots$, the **Li coefficients**, is computed from those zeros. Think of the list as the heights of points on a curve. The **second difference** $c_n$ measures how that curve bends at the point $n$: positive means it bends upward like a bowl, negative means it bends downward like a hill.
@@ -46,9 +34,9 @@ Under RH, each zero of zeta contributes one wave to $c_n$, a cosine of its own s
 
 Here is the new idea. Forget for a moment that the phases at step $n$ are fixed. Let every wave start from an **arbitrary** phase instead. This is the **torus problem**: a sum of the same waves, with the same speeds and the same weights, but with free starting phases. (The word torus is the name for the space of all possible phase choices.) Every run of the real sequence is a window of this model at one particular choice of phases, so the longest run of $c_n$ is **at most** the longest window of the model. This is **proved** under RH. If the wave angles are independent of each other, a classical theorem of Weyl says the phases at step $n$ wander over all choices, and then the two are **equal** (**proved**, under RH and the independence hypothesis, called $\mathrm{LI}_\theta$).
 
-The torus problem is cleaner than the original. It has a **lower side**, a search for phases that make a long window, and an **upper side**, a search for weights that prove that no long window exists. The paper works on both sides and proves how they relate.
-
 ![The bracket. Orange: the earlier lower bound, 476. Blue: the new lower bound for the torus problem, 589. Red: the new upper bound, 592. Grey: the earlier upper bound, 621. The shaded range, 589 to 592, is open. The blue and red values are certified, and carry the hypotheses described in the text.](figures/intro_fig1_bracket.png){width=84%}
+
+The torus problem is cleaner than the original. It has a **lower side**, a search for phases that make a long window, and an **upper side**, a search for weights that prove that no long window exists. The paper works on both sides and proves how they relate.
 
 # The upper side: no run is longer than 592 (under RH)
 
@@ -68,9 +56,9 @@ The paper then gains one more step with a finer split of the cases: on part of t
 
 The lower side asks for phases that make a long window positive. The paper searches by computer for phases, and then **certifies** the result in ball arithmetic (computation with guaranteed error bars). The key is that the waves of the zeros beyond the 1400th are slow compared with the window, so one common phase choice nearly achieves their best possible effect (**proved**, the alignment lemma). The phases found give a window of 589 steps on which the sum stays positive, and the certificate checks this with a margin, the smallest value the sum takes over the window, of at least $5.472\cdot10^{-5}$.
 
-This is **certified, conditional on RH and on a trusted zero count** for the first 1400 zeros. The count comes from the software that locates the zeros, and the paper says plainly that it trusts that count and does not certify it. So the torus problem has value **between 589 and 592** (certified, conditional). The width of the bracket, four values, is **open**.
-
 ![The certified margin for the window of 589. The blue curve is the sum along the window, with the contribution of the unlisted zeros already allowed for. It stays above the red line at zero. Its closest approach is about $5.47\cdot10^{-5}$, near step 246. The plot is drawn in double precision from a quantity that is certified in ball arithmetic.](figures/intro_fig3_margin.png){width=84%}
+
+This is **certified, conditional on RH and on a trusted zero count** for the first 1400 zeros. The count comes from the software that locates the zeros, and the paper says plainly that it trusts that count and does not certify it. So the torus problem has value **between 589 and 592** (certified, conditional). The width of the bracket, four values, is **open**.
 
 # From the torus back to the sequence
 
@@ -82,9 +70,9 @@ There is one more result about the real sequence. Under RH, the trusted zero cou
 
 Searches by computer for longer windows, started from random phases, are **numerical**: they are floating point (ordinary computer arithmetic, with rounding), not proofs. In the model where the unlisted zeros are the worst case, they reach 477 for 1400 zeros and 489 for 2000. They sit below the certified limit of 533 for that model. The paper makes **no conjecture** about where in the bracket from 589 to 592 the true value lies, because it has no derivation that points to one. The paper also lists three routes that might close the gap. The first, conditioning on the phases of the first two waves, is what lowered the upper bound from 593 to 592; the other two are not done.
 
-The paper also has a Lean 4 check. The exclusion of 534 for the earlier method is checked by the Lean kernel (the small trusted core of the proof checker) at 2000 zeros. The upper bound 593 is checked by the kernel together with 40 uses of `native_decide`, which means that the computer evaluates a finite check and the kernel trusts the evaluation. Both are checked under the hypotheses that each zero lies in its certified interval and that the stated tail bound holds. That the certified intervals lie inside the slightly larger boxes the Lean code uses is checked by a Python script when the data are generated, not in Lean. Two more things are trusted: the generated data files, and that the formula for the angle of a zero in the Lean code is the same as the paper's, which is stated and not proved in Lean. The sharper bound 592 is not checked in Lean.
-
 ![What the paper establishes, and under what assumption. All results are conditional or about the model. The numerical searches are not used in any proof.](figures/intro_fig4_coverage.png){width=88%}
+
+The paper also has a Lean 4 check. The exclusion of 534 for the earlier method is checked by the Lean kernel (the small trusted core of the proof checker) at 2000 zeros. The upper bound 593 is checked by the kernel together with 40 uses of `native_decide`, which means that the computer evaluates a finite check and the kernel trusts the evaluation. Both are checked under the hypotheses that each zero lies in its certified interval and that the stated tail bound holds. That the certified intervals lie inside the slightly larger boxes the Lean code uses is checked by a Python script when the data are generated, not in Lean. Two more things are trusted: the generated data files, and that the formula for the angle of a zero in the Lean code is the same as the paper's, which is stated and not proved in Lean. The sharper bound 592 is not checked in Lean.
 
 # What this note does not claim
 
@@ -126,3 +114,15 @@ DOI: [doi:10.5281/zenodo.24517615](https://doi.org/10.5281/zenodo.24517615)
 [Per26a] M. Perreault, *Sign changes of Keiper-Li second differences*, 2026, Zenodo. [doi:10.5281/zenodo.24447746](https://doi.org/10.5281/zenodo.24447746).
 
 [Per26b] M. Perreault, *Sign runs and the density of sign changes of Keiper-Li second differences*, 2026, Zenodo. [doi:10.5281/zenodo.24486137](https://doi.org/10.5281/zenodo.24486137).
+
+# Correction (v1.0.3) {#correction}
+
+Version 1.0.2 made three statements that were not correct, and this version corrects them.
+
+First, it said that the paper gives no estimate of the density of the runs of 589 other than that it is positive. The paper did give one, an explicit lower bound: the density is at least $10^{-1161089}$. This text now states that bound, and adds that it is tiny, so it shows that such runs keep occurring, not how often.
+
+Second, version 1.0.2 said that the paper proves its result on fixed weights with no hypothesis beyond the model. The model itself assumes the Riemann hypothesis (RH), and the paper withdrew that wording in its version 1.3.2. This text now says that the result assumes only RH, which the model needs. The same sentence called such fixed weights a comb. The comb of the earlier paper is not of that kind, because its positions follow the phase of the first wave, and this text now says so.
+
+Third, the status note of version 1.0.2, dated 27 November 2026, said that no complete human-readable proof had been published, although a written proof that claims to be complete, not refereed, was posted that day. The status note now follows the remark in the paper's version 1.3.2, dated 2 December 2026.
+
+The other changes are updates, not corrections. They follow the later versions of the paper, up to 1.3.2, in which the upper bound was lowered from 593 to 592, so the open range is now 589 to 592, four values where there were five. A few terms are explained at first use, some sentences are plainer, the list of what the Lean check trusts is longer, the certified margin is given more exactly (at least $5.472\cdot10^{-5}$, where version 1.0.2 had about $5.5\cdot10^{-5}$), and December is added to the Use of AI line. The terms used here are explained in the sections below.
